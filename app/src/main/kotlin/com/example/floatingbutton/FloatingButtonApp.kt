@@ -56,6 +56,7 @@ class FloatingButtonApp : Application() {
         const val KEY_UNLOCK_PIN = "unlock_pin"
         const val KEY_BUTTON_X = "button_x"
         const val KEY_BUTTON_Y = "button_y"
+        const val KEY_BUTTON_ALPHA = "button_alpha"
         const val DEFAULT_TARGET_PACKAGE = "com.doordash.driverapp"
     }
 }

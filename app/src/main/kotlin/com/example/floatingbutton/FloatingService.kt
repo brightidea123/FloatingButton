@@ -88,6 +88,7 @@ class FloatingService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        runningInstance = this
 
         // A process killed mid-alert can leave the alarm volume stuck at max;
         // restore it whenever the service (re)starts.
@@ -114,6 +115,10 @@ class FloatingService : Service() {
             setImageResource(R.drawable.ic_floating_button)
             setBackgroundColor(Color.TRANSPARENT)
             contentDescription = getString(R.string.floating_button_description)
+            // User-tunable transparency: lower values let content underneath
+            // show through. The touch listener still restores full opacity
+            // while pressed.
+            alpha = buttonAlpha()
         }
 
         layoutParams = WindowManager.LayoutParams(
@@ -248,6 +253,18 @@ class FloatingService : Service() {
         layoutParams.x = clampX(layoutParams.x)
         layoutParams.y = clampY(layoutParams.y)
     }
+
+    /**
+     * The user-tunable transparency of the floating button (0.2–1.0):
+     * lower values let text underneath show through while the button
+     * covers it. Persisted across restarts; the touch listener briefly
+     * restores full opacity while the button is pressed.
+     */
+    private fun buttonAlpha(): Float =
+        getSharedPreferences(FloatingButtonApp.PREFS_NAME, Context.MODE_PRIVATE)
+            .getFloat(FloatingButtonApp.KEY_BUTTON_ALPHA, 1f)
+
+
 
     private fun saveButtonPosition() {
         getSharedPreferences(FloatingButtonApp.PREFS_NAME, Context.MODE_PRIVATE)
@@ -690,6 +707,7 @@ class FloatingService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        runningInstance = null
         runCatching { unregisterReceiver(screenReceiver) }
         if (::checkAppHandler.isInitialized) {
             checkAppHandler.removeCallbacksAndMessages(null)
@@ -708,6 +726,23 @@ class FloatingService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     companion object {
+        /**
+         * The live service instance, so the menu can apply transparency
+         * changes immediately without restarting the service. Null when the
+         * service is not running.
+         */
+        @Volatile
+        private var runningInstance: FloatingService? = null
+
+        /**
+         * Applies a transparency change to the live overlay button, so the
+         * menu slider takes effect immediately. No-op when the service is
+         * not running.
+         */
+        fun applyButtonAlpha(alpha: Float) {
+            runningInstance?.floatingButton?.alpha = alpha.coerceIn(0.2f, 1f)
+        }
+
         /** Deliberate exit: turn the monitoring off for good until the app is reopened. */
         fun exit(context: Context) {
             // Stop any live alert (sound, vibration, full-screen notification) first.

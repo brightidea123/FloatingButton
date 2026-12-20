@@ -6,16 +6,16 @@
     android:viewportWidth="56"
     android:viewportHeight="56">
 
-    <!-- Disc -->
+    <!-- Disc: translucent so content underneath stays readable through it -->
     <path
         android:pathData="M2,28 A26,26 0 1 1 54,28 A26,26 0 1 1 2,28 Z"
-        android:fillColor="#F2FF3008" />
+        android:fillColor="#99FF3008" />
 
-    <!-- Subtle highlight ring for visibility on any background -->
+    <!-- Highlight ring keeps the button locatable on any background -->
     <path
         android:pathData="M3.5,28 A24.5,24.5 0 1 1 52.5,28 A24.5,24.5 0 1 1 3.5,28 Z"
         android:strokeWidth="1.5"
-        android:strokeColor="#40FFFFFF" />
+        android:strokeColor="#66FFFFFF" />
 
     <!-- Bolt -->
     <path

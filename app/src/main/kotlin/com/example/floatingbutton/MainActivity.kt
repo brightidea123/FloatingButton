@@ -142,6 +142,17 @@ class MainActivity : AppCompatActivity() {
             prefs.edit().putBoolean(FloatingButtonApp.KEY_ALERTS_ENABLED, checked).apply()
         }
 
+        // Floating button transparency: live-applied to the overlay window
+        // so the user can see the effect immediately.
+        val alphaSlider = findViewById<com.google.android.material.slider.Slider>(
+            R.id.buttonAlphaSlider
+        )
+        alphaSlider.value = prefs.getFloat(FloatingButtonApp.KEY_BUTTON_ALPHA, 1f)
+        alphaSlider.addOnChangeListener { _, value, _ ->
+            prefs.edit().putFloat(FloatingButtonApp.KEY_BUTTON_ALPHA, value).apply()
+            FloatingService.applyButtonAlpha(value)
+        }
+
         // Keep-alive apps entry: opens the checkbox selection screen. The
         // button carries a checkmark while at least one app is tracked.
         val keepAliveButton = findViewById<com.google.android.material.button.MaterialButton>(

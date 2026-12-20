@@ -64,6 +64,7 @@
     <string name="uber_app_name">Uber Driver</string>
 
     <string name="battery_whitelist">Driver app battery settings</string>
+    <string name="button_transparency">Floating button transparency</string>
     <string name="battery_whitelist_hint">Set Battery to "Unrestricted" for %1$s so navigation keeps updating in the background.</string>
     <string name="keep_alive_apps_title">Keep-alive apps</string>
     <string name="keep_alive_apps_summary">Pick the apps to watch and keep running. At least one app must stay selected.</string>
