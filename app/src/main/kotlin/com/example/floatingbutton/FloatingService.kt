@@ -192,11 +192,13 @@ class FloatingService : Service() {
                     initialY = layoutParams.y
                     initialTouchX = event.rawX
                     initialTouchY = event.rawY
-                    floatingButton.alpha = 0.7f
+                    // Press feedback: slightly more opaque than the user's
+                    // setting so the press is visible, but never fully opaque.
+                    floatingButton.alpha = minOf(1f, buttonAlpha() + 0.1f)
 
                     longPressHandler.postDelayed({
                         isLongPressTriggered = true
-                        floatingButton.alpha = 1f
+                        floatingButton.alpha = buttonAlpha()
                         openControlMenu()
                     }, LONG_PRESS_MS)
                     true
@@ -208,7 +210,7 @@ class FloatingService : Service() {
 
                     if (abs(deltaX) > clickThresholdPx || abs(deltaY) > clickThresholdPx) {
                         longPressHandler.removeCallbacksAndMessages(null)
-                        floatingButton.alpha = 1f
+                        floatingButton.alpha = buttonAlpha()
                         hasDragged = true
                         layoutParams.x = clampX(initialX + deltaX.toInt())
                         layoutParams.y = clampY(initialY + deltaY.toInt())
@@ -219,7 +221,8 @@ class FloatingService : Service() {
 
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     longPressHandler.removeCallbacksAndMessages(null)
-                    floatingButton.alpha = 1f
+                    // Return to the user's chosen transparency, not opaque.
+                    floatingButton.alpha = buttonAlpha()
 
                     if (hasDragged) {
                         saveButtonPosition()
