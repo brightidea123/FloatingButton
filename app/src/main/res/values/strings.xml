@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Floating DoorDash</string>
+
+    <string name="channel_name">Floating button</string>
+    <string name="channel_description">Persistent notification for the floating shortcut button.</string>
+
+    <string name="notification_title">Floating button is running</string>
+    <string name="notification_text">Tap to open, long-press the button for options</string>
+
+    <string name="menu_title">Floating button</string>
+    <string name="menu_change_app">Choose a different app</string>
+    <string name="menu_exit">Exit</string>
+    <string name="service_stopped">Floating button stopped</string>
+
+    <string name="chooser_title">Choose an app to track</string>
+    <string name="search_hint">Search apps</string>
+    <string name="show_package_names">Show package names</string>
+    <string name="now_tracking">Now tracking: %1$s</string>
+
+    <string name="permissions_required">All permissions are required for the floating button to work.</string>
+    <string name="floating_button_description">Floating shortcut button</string>
+
+    <string name="alerts_channel_name">Dasher order alerts</string>
+    <string name="alerts_channel_description">Loud full-screen alerts for new DoorDash offers and orders.</string>
+    <string name="alert_title_fallback">New order!</string>
+    <string name="alert_open">Open app</string>
+    <string name="alert_dismiss">Dismiss</string>
+
+    <string name="alerts_enable">Loud order alerts</string>
+    <string name="alerts_listener_enabled">Alerts active — watching for new order notifications.</string>
+    <string name="alerts_listener_disabled">Alerts need notification access to work.</string>
+    <string name="alerts_grant_access">Allow notification access</string>
+
+    <string name="menu_test_alert">Test loud alert</string>
+    <string name="alert_test_body">This is a test. Press a volume key or dismiss to stop.</string>
+
+    <string name="glove_mode">Glove mode</string>
+    <string name="glove_mode_summary">Big drag-to-unlock screen instead of the system lock. Dims the display while locked; brightens it after unlocking.</string>
+    <string name="volume_max_alarm">Max alarm volume</string>
+    <string name="volume_max_alarm_summary">Play order alerts at maximum alarm volume. Turn off to use your current alarm volume instead.</string>
+    <string name="brightness_permission">Allow max brightness after unlock</string>
+    <string name="menu_test_lock">Test lock screen</string>
+    <string name="lock_title">Swipe across the dots to unlock</string>
+    <string name="lock_hint">Drag your finger over all four dots</string>
+    <string name="lock_unlocked">Unlocked</string>
+    <string name="lock_pattern_hint">Draw your unlock pattern</string>
+    <string name="lock_pattern_wrong">Wrong pattern — try again</string>
+    <string name="menu_set_pattern">Set unlock pattern</string>
+    <string name="pattern_setup_title">Unlock pattern</string>
+    <string name="pattern_setup_hint">Draw a pattern with your finger</string>
+    <string name="pattern_change_hint">Draw the pattern to change it</string>
+    <string name="pattern_repeat_hint">Draw it again to confirm</string>
+    <string name="pattern_mismatch">Patterns did not match — try again</string>
+    <string name="pattern_saved">Pattern saved</string>
+    <string name="pattern_remove">Remove pattern</string>
+    <string name="pattern_removed">Pattern removed</string>
+    <string name="alert_action_open">Open app</string>
+    <string name="unlock_pin_title">Android lock PIN</string>
+    <string name="unlock_pin_hint">PIN typed on the lock screen</string>
+    <string name="unlock_pin_summary">Injected on the Android PIN screen after the swipe — only when the lock screen is focused.</string>
+
+    <string name="doordash_app_name">DoorDash Dasher</string>
+    <string name="uber_app_name">Uber Driver</string>
+
+    <string name="battery_whitelist">Driver app battery settings</string>
+    <string name="battery_whitelist_hint">Set Battery to "Unrestricted" for %1$s so navigation keeps updating in the background.</string>
+    <string name="keep_alive_apps_title">Keep-alive apps</string>
+    <string name="keep_alive_apps_summary">Pick the apps to watch and keep running. At least one app must stay selected.</string>
+    <string name="keep_alive_apps_saved">Keep-alive apps saved</string>
+    <string name="keep_alive_none_selected">Keep at least one app selected</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating shortcut button: DoorDash-red disc with a white "dash" bolt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+
+    <!-- Disc -->
+    <path
+        android:pathData="M2,28 A26,26 0 1 1 54,28 A26,26 0 1 1 2,28 Z"
+        android:fillColor="#F2FF3008" />
+
+    <!-- Subtle highlight ring for visibility on any background -->
+    <path
+        android:pathData="M3.5,28 A24.5,24.5 0 1 1 52.5,28 A24.5,24.5 0 1 1 3.5,28 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#40FFFFFF" />
+
+    <!-- Bolt -->
+    <path
+        android:pathData="M32,10 L19,32 L26,32 L24,46 L37,24 L30,24 Z"
+        android:fillColor="#FFFFFFFF" />
+</vector>

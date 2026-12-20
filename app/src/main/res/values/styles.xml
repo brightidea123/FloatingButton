@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 base; DynamicColors applies the wallpaper palette on Android 12+. -->
+    <style name="Theme.FloatingButton" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/dash_red</item>
+    </style>
+</resources>

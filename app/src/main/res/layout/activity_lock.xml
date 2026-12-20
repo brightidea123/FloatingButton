@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lockRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/lockTitleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:text="@string/lock_title"
+        android:textColor="#FFFFFFFF"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+    <com.example.floatingbutton.PatternLockView
+        android:id="@+id/patternLockView"
+        android:layout_width="match_parent"
+        android:layout_height="380dp" />
+
+    <com.example.floatingbutton.DotLockView
+        android:id="@+id/dotLockView"
+        android:layout_width="match_parent"
+        android:layout_height="220dp" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/lockHintText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="@string/lock_hint"
+        android:textColor="#B0B0B3"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+</LinearLayout>
