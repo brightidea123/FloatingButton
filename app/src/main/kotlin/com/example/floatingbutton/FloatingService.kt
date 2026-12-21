@@ -503,10 +503,66 @@ class FloatingService : Service() {
                 }
                 wasScreenInteractive = interactive
                 gloveOverlaySafetyNet(interactive)
+                hungOrderRecovery(interactive)
                 checkAppHandler.postDelayed(this, CHECK_INTERVAL_MS)
             }
         }
         checkAppHandler.post(checkAppRunnable)
+    }
+
+    // ------------------------------------------------------------------
+    // Hung order-accept recovery: a driver app (Uber Driver) can show an
+    // interactive order-accept screen OVER the keyguard while the phone is
+    // locked. If that flow hangs, it blocks all input and the phone looks
+    // dead. This monitor force-stops the offender through Shizuku once it
+    // has been stuck on top of the lock screen for too long, restoring the
+    // keyguard so the user can unlock again.
+    // ------------------------------------------------------------------
+
+    /** Package currently observed stuck on top of the keyguard. */
+    private var hungOrderPkg: String? = null
+
+    /** When [hungOrderPkg] was first seen on top of the keyguard. */
+    private var hungOrderSince = 0L
+
+    /** Last time a force-stop was attempted (rate-limit guard). */
+    private var lastHungKillAt = 0L
+
+    private fun hungOrderRecovery(interactive: Boolean) {
+        // Only relevant while the device is awake and locked: that is when
+        // a third-party app can sit on top of the keyguard and block input.
+        if (!interactive || !isKeyguardLocked()) {
+            hungOrderPkg = null
+            hungOrderSince = 0L
+            return
+        }
+        val top = queryTopPackage()
+        // Only foreign apps can cause this; our own overlay and the system
+        // are excluded. The keyguard itself resolves to an empty/system top.
+        if (top.isEmpty() || top == packageName || top == "android" ||
+            top == "com.android.systemui"
+        ) {
+            hungOrderPkg = null
+            hungOrderSince = 0L
+            return
+        }
+        val now = System.currentTimeMillis()
+        if (top != hungOrderPkg) {
+            hungOrderPkg = top
+            hungOrderSince = now
+            Log.i(TAG, "hungOrder: $top is on top of the keyguard")
+            return
+        }
+        val stuckMs = now - hungOrderSince
+        if (stuckMs < HUNG_ORDER_KILL_AFTER_MS) return
+        // Rate-limit: at most one kill attempt per cooldown window.
+        if (now - lastHungKillAt < HUNG_ORDER_KILL_COOLDOWN_MS) return
+        lastHungKillAt = now
+        Log.w(TAG, "hungOrder: $top stuck on keyguard for ${stuckMs}ms, force-stopping")
+        val killed = UnlockInjector.runShellCommand(listOf("am", "force-stop", top))
+        Log.i(TAG, "hungOrder: force-stop $top -> ${if (killed) "ok" else "failed"}")
+        hungOrderPkg = null
+        hungOrderSince = 0L
     }
 
     /**
@@ -769,5 +825,15 @@ class FloatingService : Service() {
         private const val KEEP_ALIVE_INTERVAL_MS = 60_000L
         private const val RELAUNCH_BACKOFF_MS = 5 * 60_000L
         private const val VISIBILITY_RECHECK_MS = 3_000L
+
+        /**
+         * How long a foreign app may sit on top of the keyguard before it is
+         * considered a hung order-accept flow and force-stopped. Generous so
+         * a legitimately interactive lock-screen notification is never killed.
+         */
+        private const val HUNG_ORDER_KILL_AFTER_MS = 20_000L
+
+        /** Minimum gap between two hung-order force-stop attempts. */
+        private const val HUNG_ORDER_KILL_COOLDOWN_MS = 30_000L
     }
 }

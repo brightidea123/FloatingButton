@@ -324,6 +324,12 @@ object UnlockInjector {
         }
     }
 
+    /**
+     * Runs a shell command as the shell uid through the Shizuku binder.
+     * Used by the hung-order recovery to force-stop a blocking app.
+     */
+    fun runShellCommand(cmd: List<String>): Boolean = runCmd(cmd)
+
     /** Runs one command as the shell uid through the Shizuku binder. */
     private fun runCmd(cmd: List<String>): Boolean = runCatching {
         val binder = Shizuku.getBinder() ?: return false
