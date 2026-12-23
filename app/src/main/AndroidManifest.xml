@@ -113,6 +113,22 @@
             </intent-filter>
         </service>
 
+        <!-- Quick Settings tile: manually force-stop Uber Driver when its
+             order-accept screen hangs over the keyguard. -->
+        <service
+            android:name=".KillUberTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_kill_uber"
+            android:label="@string/qs_kill_uber_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
         <receiver
             android:name=".WatchdogReceiver"
             android:exported="true">

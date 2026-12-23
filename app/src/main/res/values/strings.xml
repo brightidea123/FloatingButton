@@ -65,6 +65,8 @@
 
     <string name="battery_whitelist">Driver app battery settings</string>
     <string name="button_transparency">Floating button transparency</string>
+    <string name="qs_kill_uber_label">Kill Uber</string>
+    <string name="qs_kill_uber_desc">Force-stop Uber Driver to recover from a hung order screen</string>
     <string name="battery_whitelist_hint">Set Battery to "Unrestricted" for %1$s so navigation keeps updating in the background.</string>
     <string name="keep_alive_apps_title">Keep-alive apps</string>
     <string name="keep_alive_apps_summary">Pick the apps to watch and keep running. At least one app must stay selected.</string>
